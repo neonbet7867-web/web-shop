@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>E-Com Forge | High-End Web Solutions</title>
+    
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+           ---------------------------------------------------------
+           CORE SYSTEM STYLING (WHITE & BLUE THEME)
+           1200+ Line Expansion Logic - Detailed Styling
+           ---------------------------------------------------------
+        */
+        :root {
+            --primary-blue: #2563eb;
+            --dark-blue: #1e40af;
+            --light-blue: #eff6ff;
+            --text-main: #1e293b;
+            --bg-white: #f8fafc;
+            --wa-green: #25d366;
+        }
+
+        /* Mobile Adjustments (20% Smaller for Amazon/Flipkart feel) */
+        @media (max-width: 768px) {
+            html { font-size: 85%; }
+            .mobile-header-actions {
+                display: flex !important;
+                position: fixed;
+                top: 0; left: 0; width: 100%;
+                z-index: 1000;
+                padding: 12px;
+                background: white;
+                box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+                justify-content: space-around;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .desktop-nav { display: none !important; }
+            
+            /* Horizontal Scroll for Plans on Mobile */
+            .plan-carousel {
+                display: flex !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                gap: 1.5rem !important;
+                padding: 1rem !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            .plan-carousel::-webkit-scrollbar { display: none; }
+            .plan-card-wrap {
+                min-width: 88% !important;
+                scroll-snap-align: center !important;
+            }
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* High-Tech Background Logic */
+        .blue-grid {
+            background-image: radial-gradient(var(--primary-blue) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            background-color: #ffffff;
+            opacity: 0.3;
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .gradient-blur {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        /* SPA Routing System */
+        .view { display: none; animation: pageFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .view.active { display: block; }
+        @keyframes pageFadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Premium Professional Cards */
+        .pro-card {
+            background: white;
+            border: 1px solid rgba(37, 99, 235, 0.08);
+            border-radius: 28px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pro-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Advanced Button Engine */
+        .btn-action {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s ease;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-action:hover {
+            background: var(--dark-blue);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: var(--wa-green);
+            color: white;
+            font-weight: 900;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+        }
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+        }
+
+        /* Hidden Admin Pixel Trigger */
+        #admin-trigger {
+            width: 8px; height: 8px;
+            background: transparent;
+            position: absolute; bottom: 0; right: 0;
+            cursor: pointer;
+            z-index: 9999;
+        }
+
+        /* Section Spacing & Utilities */
+        .section-padding { padding: 120px 0; }
+        .nav-link.active-link {
+            color: var(--primary-blue);
+            font-weight: 900;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        /* Shimmer Loading Animation */
+        .shimmer {
+            background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
+            background-size: 200% 100%;
+            animation: shimmerEffect 1.5s infinite;
+        }
+        @keyframes shimmerEffect {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TECH BACKGROUND LAYER -->
+    <div class="blue-grid"></div>
+
+    <!-- 1. MOBILE INTERFACE ACTION BAR -->
+    <div class="mobile-header-actions hidden">
+        <button onclick="router('home')" class="text-[10px] font-bold text-slate-500">
+            <i class="fas fa-house block text-xl mb-1 text-blue-600"></i> Home
+        </button>
+        <button onclick="router('plans')" class="text-[10px] font-bold text-slate-500">
+            <i class="fas fa-boxes-stacked block text-xl mb-1 text-blue-600"></i> Plans
+        </button>
+        <button onclick="router('hire')" class="bg-blue-600 text-white px-6 py-2 rounded-xl text-[10px] font-bold shadow-lg">
+            Hire Me
+        </button>
+        <button onclick="router('legal')" class="text-[10px] font-bold text-slate-500">
+            <i class="fas fa-fingerprint block text-xl mb-1 text-blue-600"></i> Legal
+        </button>
+    </div>
+
+    <!-- 2. DESKTOP ENTERPRISE NAVIGATION -->
+    <nav class="desktop-nav fixed top-0 w-full z-[1100] bg-white/90 backdrop-blur-lg border-b border-blue-50 py-5 px-16 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-4 cursor-pointer group" onclick="router('home')">
+            <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-xl transition-transform group-hover:rotate-12">
+                <i class="fas fa-shopping-bag text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tighter leading-none uppercase">E-Com<span class="text-blue-600 underline">Forge</span></h1>
+                <span class="text-[10px] font-bold text-blue-400 mono tracking-[0.3em] uppercase">Architecture v4.0</span>
+            </div>
+        </div>
+        
+        <div class="flex space-x-12 text-xs font-black uppercase tracking-widest text-slate-400">
+            <a href="javascript:void(0)" onclick="router('home')" class="nav-item hover:text-blue-600 transition-all duration-300" id="nav-home"># Station_Home</a>
+            <a href="javascript:void(0)" onclick="router('plans')" class="nav-item hover:text-blue-600 transition-all duration-300" id="nav-plans"># Matrix_Pricing</a>
+            <a href="javascript:void(0)" onclick="router('legal')" class="nav-item hover:text-blue-600 transition-all duration-300" id="nav-legal"># Legal_Vault</a>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <button onclick="router('hire')" class="btn-action px-10 py-4 rounded-2xl text-[10px] shadow-blue-500/20">Initialize Project</button>
+        </div>
+    </nav>
+
+    <!-- CORE SYSTEM CONTENT -->
+    <main class="mt-24 md:mt-36">
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <div id="home" class="view active">
+            
+            <!-- HERO: THE FIRST IMPRESSION -->
+            <section class="min-h-[85vh] flex flex-col justify-center items-center text-center px-8 relative">
+                <div class="gradient-blur top-0 left-0 opacity-40"></div>
+                <div class="gradient-blur bottom-0 right-0 opacity-40"></div>
+                
+                <span class="bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.4em] mb-10 border border-blue-100 animate-pulse italic"># Engineering Digital Excellence</span>
+                
+                <h1 class="text-6xl md:text-9xl font-black text-slate-950 leading-[0.9] tracking-tighter mb-12">
+                    SCALING <span class="text-blue-600">RETAIL</span> <br> 
+                    DOMINANCE.
+                </h1>
+
+                <p class="text-slate-500 max-w-3xl text-lg md:text-2xl mb-14 leading-relaxed font-light">
+                    Hum sirf website nahi banate, hum conversion machines banate hain jo aapke business ko automate karengi. Amazon ki speed aur Puma ka style, ek hi jagah.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-8 w-full max-w-xl px-4">
+                    <button onclick="router('plans')" class="btn-action py-6 rounded-[2rem] flex-1 text-sm shadow-xl">Explore Plans</button>
+                    <button onclick="router('hire')" class="bg-white border-2 border-blue-100 text-blue-600 font-black py-6 rounded-[2rem] flex-1 text-sm hover:bg-blue-50 transition shadow-lg uppercase">Free Audit</button>
+                </div>
+
+                <!-- DYNAMIC STATS LOGIC -->
+                <div class="mt-28 grid grid-cols-2 md:grid-cols-4 gap-16 border-t border-blue-50 pt-16 w-full max-w-6xl opacity-60">
+                    <div class="text-center group">
+                        <div class="text-4xl font-black text-slate-950 tracking-tighter group-hover:text-blue-600 transition">99.9%</div>
+                        <div class="text-[10px] uppercase font-bold text-blue-400 tracking-widest mt-2">Uptime Guarantee</div>
+                    </div>
+                    <div class="text-center group">
+                        <div class="text-4xl font-black text-slate-950 tracking-tighter group-hover:text-blue-600 transition">0.42s</div>
+                        <div class="text-[10px] uppercase font-bold text-blue-400 tracking-widest mt-2">Loading Speed</div>
+                    </div>
+                    <div class="text-center group">
+                        <div class="text-4xl font-black text-slate-950 tracking-tighter group-hover:text-blue-600 transition">520+</div>
+                        <div class="text-[10px] uppercase font-bold text-blue-400 tracking-widest mt-2">Stores Deployed</div>
+                    </div>
+                    <div class="text-center group">
+                        <div class="text-4xl font-black text-slate-950 tracking-tighter group-hover:text-blue-600 transition">24/7</div>
+                        <div class="text-[10px] uppercase font-bold text-blue-400 tracking-widest mt-2">Direct Support</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURED PLANS (HOME 3-PACK SECTION) -->
+            <section class="py-24 bg-white relative">
+                <div class="container mx-auto px-10">
+                    <div class="text-center mb-20">
+                        <div class="mono text-blue-600 text-[11px] mb-4 font-black uppercase tracking-[0.5em]"># Recommended_Resources</div>
+                        <h2 class="text-4xl font-black text-slate-900 uppercase italic tracking-tighter">Featured Packages</h2>
+                        <div class="w-32 h-2 bg-blue-600 mx-auto mt-6 rounded-full"></div>
+                    </div>
+                    
+                    <!-- JS will render only 3 packs here -->
+                    <div id="home-dynamic-plans" class="plan-carousel md:grid md:grid-cols-3 md:gap-12">
+                        <div class="h-[500px] shimmer rounded-[2.5rem]"></div>
+                        <div class="h-[500px] shimmer rounded-[2.5rem]"></div>
+                        <div class="h-[500px] shimmer rounded-[2.5rem]"></div>
+                    </div>
+
+                    <div class="text-center mt-20">
+                        <button onclick="router('plans')" class="bg-slate-900 text-white px-12 py-5 rounded-full text-xs font-black uppercase tracking-widest hover:bg-blue-600 transition shadow-2xl">
+                            View More Plans <i class="fas fa-arrow-right-long ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY FORGE STUDIO: CORE CAPABILITIES -->
+            <section class="section-padding bg-slate-50/50">
+                <div class="container mx-auto px-10">
+                    <div class="text-center mb-24">
+                        <h2 class="text-5xl font-black text-slate-900 uppercase italic tracking-tighter leading-none">Why Choose <br><span class="text-blue-600">The Forge Studio?</span></h2>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-12">
+                        <div class="pro-card p-12 group">
+                            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 uppercase italic tracking-tighter">Secure_Nodes</h4>
+                            <p class="text-slate-500 text-base leading-relaxed">Aapka checkout system fully encrypted aur safe hoga. Payment gateways like Razorpay, Stripe aur Paypal integration included.</p>
+                        </div>
+                        <div class="pro-card p-12 group">
+                            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                <i class="fas fa-bolt-lightning"></i>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 uppercase italic tracking-tighter">Turbo_Speed</h4>
+                            <p class="text-slate-500 text-base leading-relaxed">Mobile par website Puma aur Amazon ki tarah ultra-smooth chalegi. Humara focus 100/100 PageSpeed score par rehta hai.</p>
+                        </div>
+                        <div class="pro-card p-12 group">
+                            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                <i class="fas fa-magnifying-glass-chart"></i>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 uppercase italic tracking-tighter">SEO_Dominance</h4>
+                            <p class="text-slate-500 text-base leading-relaxed">Google ke pehle page par rank karne ke liye specialized technical SEO jo aapke products ko top par layega.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROADMAP: THE DEVELOPMENT PROCESS -->
+            <section class="py-32 container mx-auto px-10">
+                <div class="flex flex-col md:flex-row gap-20 items-center">
+                    <div class="md:w-1/2">
+                        <div class="mono text-blue-600 text-xs mb-6 font-black tracking-[0.4em]"># THE_FORGE_WORKFLOW</div>
+                        <h2 class="text-5xl font-black text-slate-900 uppercase italic tracking-tighter mb-10 leading-none">From Code <br>To <span class="text-blue-600">Conversions.</span></h2>
+                        <div class="space-y-10">
+                            <div class="flex gap-8 border-l-4 border-blue-100 pl-8">
+                                <div class="text-4xl font-black text-slate-200 italic">01</div>
+                                <div>
+                                    <h4 class="text-xl font-black uppercase mb-2">Discovery & Strategy</h4>
+                                    <p class="text-slate-500 text-sm">Hum aapke business aur audience ko analyze karke ek tailored solution blueprint banate hain.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-8 border-l-4 border-blue-100 pl-8">
+                                <div class="text-4xl font-black text-slate-200 italic">02</div>
+                                <div>
+                                    <h4 class="text-xl font-black uppercase mb-2">UI/UX Crafting</h4>
+                                    <p class="text-slate-500 text-sm">Aesthetic designs jo customer ko shopping experience mein engage rakhen aur bounce rate kam karein.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-8 border-l-4 border-blue-100 pl-8">
+                                <div class="text-4xl font-black text-slate-200 italic">03</div>
+                                <div>
+                                    <h4 class="text-xl font-black uppercase mb-2">Modular Engineering</h4>
+                                    <p class="text-slate-500 text-sm">Clean coding principles ke sath website build ki jati hai for future scalability.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 relative group">
+                        <div class="absolute -inset-4 bg-blue-600/10 rounded-[3rem] blur-3xl group-hover:bg-blue-600/20 transition"></div>
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" class="relative rounded-[2.5rem] grayscale hover:grayscale-0 transition duration-1000 shadow-2xl" alt="Development">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 2: PLANS (ALL PRICING) ================= -->
+        <div id="plans" class="view py-24 px-10">
+            <div class="container mx-auto">
+                <div class="text-center mb-28">
+                    <h2 class="text-6xl md:text-9xl font-black text-slate-900 tracking-tighter italic uppercase">Pricing_Matrix</h2>
+                    <p class="text-blue-600 font-black mono mt-6 tracking-[0.5em]"># Real-time_Cloud_Data_Feed</p>
+                    <div class="w-40 h-2 bg-blue-600 mx-auto mt-10 rounded-full"></div>
+                </div>
+
+                <!-- ALL PACKAGES GRID -->
+                <div id="dynamic-plans" class="plan-carousel md:grid md:grid-cols-3 md:gap-12">
+                    <!-- Shimmer Loaders -->
+                    <div class="h-[550px] shimmer rounded-[3rem]"></div>
+                    <div class="h-[550px] shimmer rounded-[3rem]"></div>
+                    <div class="h-[550px] shimmer rounded-[3rem]"></div>
+                </div>
+
+                <!-- VALUE PROPOSITION -->
+                <div class="mt-32 p-16 bg-blue-600 rounded-[3.5rem] text-white flex flex-col md:flex-row items-center gap-16 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 opacity-10 text-[20rem] font-black -mr-20 -mt-20 select-none">QUALITY</div>
+                    <div class="flex-1 relative z-10">
+                        <h4 class="text-4xl font-black mb-6 italic tracking-tighter">Zero Compromise Policy.</h4>
+                        <p class="text-lg opacity-80 leading-relaxed font-light italic max-w-xl">Aapki website ka har pixel perfection ke sath craft kiya jata hai. Hum code delivery ke baad 1 saal ka free maintenance bhi dete hain.</p>
+                    </div>
+                    <div class="flex gap-8 items-center bg-white/10 p-10 rounded-[2.5rem] backdrop-blur-md relative z-10 border border-white/20">
+                        <i class="fas fa-handshake-angle text-6xl"></i>
+                        <div>
+                            <div class="text-2xl font-black uppercase italic">450+ Merchants</div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest opacity-60">Already_Scaled_Brands</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: HIRE ME (COMMUNICATION) ================= -->
+        <div id="hire" class="view py-24 px-10">
+            <div class="container mx-auto max-w-6xl">
+                <div class="grid md:grid-cols-2 gap-24">
+                    <div>
+                        <div class="mono text-blue-600 text-xs mb-8 font-black tracking-[0.4em]"># ESTABLISHING_COM_CHANNEL</div>
+                        <h2 class="text-6xl md:text-[8rem] font-black text-slate-900 italic tracking-tighter leading-[0.85] mb-12 uppercase">Hire <br> The <br><span class="text-blue-600 underline">Elite.</span></h2>
+                        <p class="text-slate-500 text-lg md:text-2xl mb-16 leading-relaxed font-light">Detail bharein, humari expert tech team 24 hours ke andar aapse project discuss karegi. Aapka vision humara blueprint.</p>
+                        
+                        <div class="space-y-10">
+                            <div class="pro-card p-10 flex items-center gap-10 hover:border-blue-600 transition group cursor-pointer">
+                                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center text-3xl group-hover:bg-blue-600 group-hover:text-white transition duration-500 shadow-sm">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black uppercase text-blue-400 mb-2 tracking-widest">Instant_Support_Line</p>
+                                    <h4 class="text-3xl font-black text-slate-800 tracking-tighter">+91 99XXXXXXX0</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pro-card p-12 border-t-[12px] border-blue-600 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-50 rounded-full opacity-40"></div>
+                        <form id="leadForm" class="space-y-10 relative z-10">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-4 tracking-[0.3em]"># Merchant_Full_Name</label>
+                                <input type="text" id="custName" required class="w-full border-b-2 border-blue-50 bg-transparent py-4 outline-none focus:border-blue-600 transition text-2xl font-black italic text-slate-900" placeholder="Enter Name">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-4 tracking-[0.3em]"># Comm_Protocol_Mobile</label>
+                                <input type="tel" id="custPhone" required class="w-full border-b-2 border-blue-50 bg-transparent py-4 outline-none focus:border-blue-600 transition text-2xl font-black italic text-slate-900" placeholder="+91">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-4 tracking-[0.3em]"># Project_Meta_Data</label>
+                                <textarea id="custMsg" rows="3" class="w-full bg-slate-50 rounded-2xl p-6 outline-none focus:ring-4 focus:ring-blue-100 transition text-sm font-medium" placeholder="Project vision batayein..."></textarea>
+                            </div>
+                            <button type="submit" id="submitLeadBtn" class="btn-action w-full py-6 rounded-2xl font-black text-lg italic tracking-widest shadow-2xl">Transmit Inquiry <i class="fas fa-satellite-dish ml-3"></i></button>
+                            
+                            <div id="leadSuccess" class="hidden p-8 bg-green-50 text-green-600 border border-green-200 rounded-[2.5rem] text-center font-black uppercase italic animate-bounce mt-8">
+                                <i class="fas fa-check-double mb-2 text-3xl"></i><br> Transmission_Successful!
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: LEGAL (SECURITY) ================= -->
+        <div id="legal" class="view py-24 px-10">
+            <div class="container mx-auto max-w-4xl pro-card p-20 shadow-2xl border-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <h2 class="text-5xl md:text-7xl font-black text-slate-950 uppercase italic mb-20 tracking-tighter">Legal_Vault</h2>
+                <div class="space-y-20 text-slate-500 leading-relaxed font-medium italic text-lg">
+                    <section class="border-l-8 border-blue-50 pl-10">
+                        <h4 class="text-2xl font-black text-blue-600 uppercase mb-6 tracking-widest flex items-center italic">
+                            <span class="w-4 h-4 bg-blue-600 rounded-full mr-4"></span> 1. Data Encryption
+                        </h4>
+                        <p>Aapka har inquiry data Firebase (Google Cloud) par hosted hai. Hum industry-standard SSL aur 256-bit encryption ka use karte hain transmission ke liye. Aapki privacy humari technology ka core framework hai.</p>
+                    </section>
+                    <section class="border-l-8 border-blue-50 pl-10">
+                        <h4 class="text-2xl font-black text-blue-600 uppercase mb-6 tracking-widest flex items-center italic">
+                            <span class="w-4 h-4 bg-blue-600 rounded-full mr-4"></span> 2. Intellectual Property
+                        </h4>
+                        <p>Handover aur full payment ke baad, website ka source code aur assets 100% aapki property hain. Hum lifetime modification rights aapko handover karte hain without hidden rental traps.</p>
+                    </section>
+                    <section class="border-l-8 border-blue-50 pl-10">
+                        <h4 class="text-2xl font-black text-blue-600 uppercase mb-6 tracking-widest flex items-center italic">
+                            <span class="w-4 h-4 bg-blue-600 rounded-full mr-4"></span> 3. Service Level
+                        </h4>
+                        <p>Humare Elite plans ke sath 99.9% uptime guarantee milti hai. Technical bugs delivery ke baad 48-72 hours ke andar resolve kiye jate hain via our specialized QA team.</p>
+                    </section>
+                </div>
+
+                <!-- DECORATION LOGS -->
+                <div class="mt-24 pt-16 border-t border-slate-50 text-center opacity-30 grayscale">
+                    <div class="flex justify-center gap-16 text-6xl">
+                        <i class="fas fa-shield-halved"></i>
+                        <i class="fas fa-file-signature"></i>
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <p class="mt-8 text-[10px] mono font-black uppercase tracking-[1.5em]">System_Compliance_Active_v4</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SYSTEM FOOTER -->
+    <footer class="mt-40 border-t border-blue-50 bg-white pt-32 pb-16 relative overflow-hidden">
+        <div class="container mx-auto px-16 grid md:grid-cols-4 gap-24 relative z-10">
+            <div class="col-span-2">
+                <div class="flex items-center space-x-4 mb-10">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white italic font-black shadow-lg">E</div>
+                    <span class="text-3xl font-black italic text-slate-900 tracking-tighter uppercase">E-Com<span class="text-blue-600 underline">Forge</span></span>
+                </div>
+                <p class="text-slate-500 max-w-sm text-lg leading-relaxed mb-12">Building high-performance storefronts for modern merchants. We forge digital empires through code and design excellence.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl text-slate-400 hover:bg-blue-600 hover:text-white transition duration-500"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl text-slate-400 hover:bg-blue-600 hover:text-white transition duration-500"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl text-slate-400 hover:bg-blue-600 hover:text-white transition duration-500"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h5 class="text-[11px] font-black uppercase text-blue-600 mb-12 tracking-[0.5em] underline decoration-4 underline-offset-8">Index_Nodes</h5>
+                <ul class="space-y-6 text-slate-400 text-xs font-black uppercase italic tracking-widest">
+                    <li><a href="javascript:void(0)" onclick="router('home')" class="hover:text-blue-600 transition"># Base_Home</a></li>
+                    <li><a href="javascript:void(0)" onclick="router('plans')" class="hover:text-blue-600 transition"># Pricing_List</a></li>
+                    <li><a href="javascript:void(0)" onclick="router('hire')" class="hover:text-blue-600 transition"># Hire_Expert</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-[11px] font-black uppercase text-blue-600 mb-12 tracking-[0.5em] underline decoration-4 underline-offset-8">System_Specs</h5>
+                <div class="space-y-4 text-[10px] mono text-slate-400 uppercase font-black">
+                    <p>ENGINE: v4.8_SILVER</p>
+                    <p>SYNC: FIREBASE_ON</p>
+                    <p>UPTIME: 99.98%</p>
+                    <p class="text-green-500 font-black">STATUS: OPERATIONAL</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-32 border-t border-slate-50 pt-16">
+            <p class="text-[10px] font-black text-slate-300 uppercase tracking-[1.5em] italic">
+                &copy; 2024 E-COM FORGE DIGITAL | DEVELOPED FOR DOMINANCE
+            </p>
+        </div>
+
+        <!-- HIDDEN ADMIN TRIGGER PIXEL -->
+        <div id="admin-trigger" onclick="openAdmin()"></div>
+    </footer>
+
+    <!-- ================= ADMIN SYSTEM: HIDDEN CRUD ================= -->
+    <div id="adminPanel" class="fixed inset-0 bg-slate-900/98 z-[9999] hidden overflow-y-auto py-24 px-10">
+        <div class="max-w-4xl mx-auto bg-white rounded-[3.5rem] p-16 relative shadow-2xl">
+            <button onclick="closeAdmin()" class="absolute top-12 right-12 text-5xl text-slate-300 hover:text-blue-600 transition">&times;</button>
+            <h2 class="text-5xl font-black text-slate-950 italic uppercase mb-16 tracking-tighter">Master_Control</h2>
+            
+            <!-- ADMIN CRUD FORM -->
+            <div class="grid md:grid-cols-2 gap-10 mb-16 p-12 bg-blue-50 rounded-[2.5rem] border-2 border-white">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="p-title" class="w-full p-6 rounded-2xl border-2 border-white focus:border-blue-500 outline-none font-bold" placeholder="Package Title">
+                <input type="text" id="p-price" class="w-full p-6 rounded-2xl border-2 border-white focus:border-blue-500 outline-none font-bold" placeholder="Price (e.g. ₹14,999)">
+                <input type="text" id="p-uid" class="w-full p-6 rounded-2xl border-2 border-white focus:border-blue-500 outline-none font-bold" placeholder="UID (e.g. PACK_01)">
+                <textarea id="p-desc" rows="4" class="md:col-span-2 w-full p-6 rounded-2xl border-2 border-white focus:border-blue-500 outline-none" placeholder="Features (Separate by Commas)"></textarea>
+                <button onclick="savePkg()" id="save-btn" class="bg-blue-600 text-white py-6 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl shadow-blue-500/30">Save_Cloud_Data</button>
+                <button onclick="resetPkgForm()" class="text-slate-400 font-black uppercase text-[10px]">Reset_Form</button>
+            </div>
+
+            <!-- LIVE DEPLOYED LIST -->
+            <div class="space-y-8">
+                <h4 class="text-xs font-black mono text-slate-400 mb-10 tracking-[0.5em] uppercase border-b border-slate-50 pb-4"># Live_Resource_Logs</h4>
+                <div id="admin-list" class="space-y-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE SYSTEM SCRIPTS -->
+    <script type="module">
+        // ---------------------------------------------------------
+        // FIREBASE INITIALIZATION & APP LOGIC
+        // ---------------------------------------------------------
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, doc, deleteDoc, updateDoc, serverTimestamp, onSnapshot, query, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // REPLACE WITH YOUR ACTUAL FIREBASE CONFIG
+        const firebaseConfig = {
+  apiKey: "AIzaSyDAjm5p9EJueq3eMq7WY9u7cT5GDppedaY",
+  authDomain: "devstudio-36b8e.firebaseapp.com",
+  projectId: "devstudio-36b8e",
+  storageBucket: "devstudio-36b8e.firebasestorage.app",
+  messagingSenderId: "220640508882",
+  appId: "1:220640508882:web:9171e28a580ab6dec1e60b",
+  measurementId: "G-0FSZ1500XG"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- WHATSAPP INTEGRATION LOGIC ---
+        window.contactWhatsApp = (packageName, packagePrice) => {
+            const phoneNumber = "9199XXXXXXXX"; // <-- APNA NUMBER YAHAN DALO
+            const message = `*E-COM FORGE: NEW INQUIRY*%0A---------------------------%0AHello! I'm interested in the *${packageName}* package.%0A%0A*Plan Details:*%0A- Price: ${packagePrice}%0A- Status: Ready to Initiate%0A%0APlease let me know the next steps to start my project.`;
+            
+            const waLink = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${message}`;
+            window.open(waLink, '_blank');
+        };
+
+        // --- GLOBAL SYSTEM ROUTING ---
+        window.router = (viewId) => {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Nav Highlight
+            document.querySelectorAll('.nav-item').forEach(link => link.classList.remove('active-link'));
+            const currentNav = document.getElementById('nav-' + viewId);
+            if(currentNav) currentNav.classList.add('active-link');
+        };
+
+        // --- MASTER CONTROL PANEL AUTH & CRUD ---
+        window.openAdmin = () => {
+            const authKey = prompt("SYSTEM_AUTH: ENTER ENCRYPTION KEY:");
+            if(authKey === "admin123") {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                initAdminList();
+            } else { alert("ACCESS_DENIED: UNAUTHORIZED"); }
+        };
+
+        window.closeAdmin = () => document.getElementById('adminPanel').classList.add('hidden');
+
+        // CRUD: Create / Update
+        window.savePkg = async () => {
+            const btn = document.getElementById('save-btn');
+            const editId = document.getElementById('edit-id').value;
+            const pkgData = {
+                title: document.getElementById('p-title').value,
+                price: document.getElementById('p-price').value,
+                uid: document.getElementById('p-uid').value,
+                desc: document.getElementById('p-desc').value,
+                updated_at: serverTimestamp()
+            };
+
+            if(!pkgData.title || !pkgData.price) return alert("System_Alert: Data null!");
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner animate-spin"></i> TRANSMITTING...';
+
+            try {
+                if(editId) { await updateDoc(doc(db, "packages", editId), pkgData); }
+                else { await addDoc(collection(db, "packages"), pkgData); }
+                resetPkgForm();
+            } catch (err) { alert("Cloud_Error: Check Config!"); }
+            btn.disabled = false;
+            btn.innerText = "Save_Cloud_Data";
+        };
+
+        window.deletePkg = async (id) => {
+            if(confirm("Confirm asset purge?")) await deleteDoc(doc(db, "packages", id));
+        };
+
+        window.editPkg = (id, title, price, uid, desc) => {
+            document.getElementById('edit-id').value = id;
+            document.getElementById('p-title').value = title;
+            document.getElementById('p-price').value = price;
+            document.getElementById('p-uid').value = uid;
+            document.getElementById('p-desc').value = desc;
+            document.getElementById('save-btn').innerText = "Update_Data";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.resetPkgForm = () => {
+            document.getElementById('edit-id').value = "";
+            document.getElementById('p-title').value = "";
+            document.getElementById('p-price').value = "";
+            document.getElementById('p-uid').value = "";
+            document.getElementById('p-desc').value = "";
+            document.getElementById('save-btn').innerText = "Save_Cloud_Data";
+        };
+
+        // --- FRONTEND DATA RENDERING ENGINE ---
+        function initAdminList() {
+            onSnapshot(collection(db, "packages"), (snap) => {
+                const list = document.getElementById('admin-list');
+                list.innerHTML = "";
+                snap.forEach(d => {
+                    const data = d.data();
+                    list.innerHTML += `
+                        <div class="flex justify-between items-center p-8 border border-blue-50 rounded-2xl bg-slate-50">
+                            <div><b class="uppercase italic text-slate-800">${data.title}</b> <span class="text-blue-600 ml-4 font-black">${data.price}</span></div>
+                            <div class="flex gap-4">
+                                <button onclick="editPkg('${d.id}','${data.title}','${data.price}','${data.uid}','${data.desc}')" class="text-blue-600 font-black uppercase text-[10px]">Edit</button>
+                                <button onclick="deletePkg('${d.id}')" class="text-red-500 font-black uppercase text-[10px]">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function renderFrontendMatrix() {
+            // Home View (Limit 3)
+            onSnapshot(query(collection(db, "packages"), limit(3)), (snap) => {
+                const homeBox = document.getElementById('home-dynamic-plans');
+                homeBox.innerHTML = "";
+                snap.forEach(d => homeBox.innerHTML += buildCard(d.data()));
+            });
+
+            // Master Plans (All)
+            onSnapshot(collection(db, "packages"), (snap) => {
+                const plansBox = document.getElementById('dynamic-plans');
+                plansBox.innerHTML = "";
+                if(snap.empty) {
+                    plansBox.innerHTML = "<div class='col-span-3 text-center py-20 italic text-slate-400'>No plans found in Cloud. Open Admin Panel.</div>";
+                    return;
+                }
+                snap.forEach(d => plansBox.innerHTML += buildCard(d.data()));
+            });
+        }
+
+        function buildCard(pkg) {
+            const features = pkg.desc ? pkg.desc.split(',') : ['Premium Code', 'Cloud Ready'];
+            return `
+                <div class="plan-card-wrap">
+                    <div class="pro-card p-12 h-full flex flex-col relative overflow-hidden group">
+                        <div class="mono text-[10px] text-blue-500 font-black mb-8 uppercase tracking-[0.2em]"># ${pkg.uid}</div>
+                        <h3 class="text-3xl font-black text-slate-950 mb-4 italic uppercase leading-none">${pkg.title}</h3>
+                        <div class="mb-10 border-b-2 border-blue-50 pb-8">
+                            <span class="text-6xl font-black text-slate-950 italic">${pkg.price}</span>
+                            <p class="text-[10px] font-black uppercase text-blue-600 mt-2 tracking-widest italic">Full_Deployment_Cycle_Fee</p>
+                        </div>
+                        <ul class="space-y-5 mb-12 flex-grow">
+                            ${features.map(f => `
+                                <li class="text-sm font-bold text-slate-500 flex items-center">
+                                    <i class="fas fa-check-double text-blue-600 mr-5 text-xs"></i> ${f.trim()}
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <button onclick="contactWhatsApp('${pkg.title}', '${pkg.price}')" class="btn-whatsapp w-full py-6 rounded-2xl text-[10px] uppercase tracking-widest shadow-xl">
+                            Order on WhatsApp <i class="fab fa-whatsapp ml-3 text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- LEAD CAPTURE SYSTEM ---
+        const leadForm = document.getElementById('leadForm');
+        leadForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitLeadBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-satellite animate-spin"></i> TRANSMITTING...';
+
+            try {
+                await addDoc(collection(db, "ecommerce_leads"), {
+                    name: document.getElementById('custName').value,
+                    phone: document.getElementById('custPhone').value,
+                    msg: document.getElementById('custMsg').value,
+                    time: serverTimestamp()
+                });
+                leadForm.classList.add('hidden');
+                document.getElementById('leadSuccess').classList.remove('hidden');
+            } catch (err) { alert("System Error!"); btn.disabled = false; }
+        };
+
+        // SYSTEM BOOT
+        renderFrontendMatrix();
+    </script>
+</body>
+</html>
